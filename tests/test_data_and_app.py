@@ -200,6 +200,23 @@ class TestAppFrontEnd(unittest.TestCase):
             with self.subTest(id=elem_id):
                 self.assertIn(f'id="{elem_id}"', html)
 
+    def test_a11y_and_security_guards(self):
+        css_path = os.path.join(ROOT_DIR, "css", "styles.css")
+        with open(css_path, encoding="utf-8") as f:
+            css = f.read()
+
+        self.assertIn("--on-primary", css)
+        self.assertIn('[data-theme="contrast"] .leaflet-popup-content-wrapper', css)
+        self.assertIn("min-width: 44px", css)
+
+        app_path = os.path.join(ROOT_DIR, "js", "app.js")
+        with open(app_path, encoding="utf-8") as f:
+            app_js = f.read()
+
+        safe_url_match = re.search(r"function\s+safeUrl\s*\([^)]*\)\s*\{[^}]*\}", app_js, re.DOTALL)
+        self.assertIsNotNone(safe_url_match, "Fonction safeUrl introuvable dans js/app.js")
+        self.assertNotIn("window.location.origin", safe_url_match.group(0))
+
 
 if __name__ == "__main__":
     unittest.main()
