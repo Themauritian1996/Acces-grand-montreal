@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AccèsGrandMTL — Répertoire des lieux accessibles (Montréal, Rive-Sud, Rive-Nord)</title>
+  <title>AccèsGrandMTL — Répertoire des lieux accessibles (Montréal, Rive-Sud, Rive-Nord, Vaudreuil-Soulanges)</title>
   <meta name="description" content="Répertoire multilingue et carte interactive des lieux accessibles aux personnes à mobilité réduite dans le Grand Montréal (soins, AVD, loisirs, transport, parcs, sports)." />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="" />
@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
+<a href="#resultsList" class="skip-link">Aller aux résultats</a>
+
 <div class="app">
   <header>
     <div class="brand">
@@ -18,7 +20,7 @@
       <div>
         <h1>AccèsGrandMTL</h1>
         <div class="brand-sub">
-          <span data-i18n="subtitle">Montréal • Rive-Sud • Rive-Nord</span>
+          <span data-i18n="subtitle">Montréal • Rive-Sud • Rive-Nord • Vaudreuil-Soulanges</span>
           <span class="sync-pill" id="syncBadge">⏳ ...</span>
         </div>
       </div>
@@ -34,18 +36,23 @@
         <option value="es">Español</option>
         <option value="ht">Kreyòl Ayisyen</option>
       </select>
-      <button class="btn" id="themeBtn" title="Changer le thème (Clair / Sombre / Contraste)">🌙 <span data-i18n="theme_dark">Sombre</span></button>
-      <button class="btn" id="textSizeBtn" title="Agrandir le texte">A+</button>
-      <button class="btn" id="favFilterBtn">❤️ <span data-i18n="favorites">Favoris</span> (<span id="favCount">0</span>)</button>
-      <button class="btn" id="printBtn">🖨️ <span data-i18n="print_sheet">Fiche patient</span></button>
-      <button class="btn" id="shareBtn">🔗 <span data-i18n="share">Partager</span></button>
-      <button class="btn btn-primary" id="suggestBtn">➕ <span data-i18n="suggest">Suggérer</span></button>
-      <button class="btn" id="infoBtn" aria-label="Sources">ℹ️</button>
+      <button type="button" class="btn" id="themeBtn" title="Changer le thème (Clair / Sombre / Contraste)">🌙 <span data-i18n="theme_dark">Sombre</span></button>
+      <button type="button" class="btn" id="textSizeBtn" title="Agrandir le texte" aria-pressed="false">A+</button>
+      <button type="button" class="btn" id="favFilterBtn" aria-pressed="false">❤️ <span data-i18n="favorites">Favoris</span> (<span id="favCount">0</span>)</button>
+      <button type="button" class="btn" id="printBtn">🖨️ <span data-i18n="print_sheet">Fiche patient</span></button>
+      <button type="button" class="btn" id="shareBtn">🔗 <span data-i18n="share">Partager</span></button>
+      <button type="button" class="btn btn-primary" id="suggestBtn">➕ <span data-i18n="suggest">Suggérer</span></button>
+      <button type="button" class="btn" id="infoBtn" aria-label="Sources et informations">ℹ️</button>
     </div>
   </header>
 
   <div class="print-banner" id="printBanner">
-    <strong>AccèsGrandMTL — Fiche personnalisée de lieux accessibles</strong> • Grand Montréal (Montréal, Rive-Sud, Rive-Nord). Vérifiez toujours les horaires ou travaux temporaires avant de vous déplacer.
+    <div>
+      <strong>AccèsGrandMTL — Fiche personnalisée de lieux accessibles</strong> • Grand Montréal (Montréal, Rive-Sud, Rive-Nord, Vaudreuil-Soulanges).
+    </div>
+    <div class="print-custom-note" id="printCustomNote"></div>
+    <div class="print-meta" id="printMeta"></div>
+    <div>Vérifiez toujours les horaires ou travaux temporaires avant de vous déplacer.</div>
   </div>
 
   <div class="workspace mobile-list" id="workspace">
@@ -53,13 +60,14 @@
       <div class="controls-panel">
         <div class="search-row">
           <div class="search-input-wrap">
-            <input type="text" id="searchInput" class="search-input" placeholder="Rechercher un lieu, adresse ou code postal (ex. H2X, J4Y, H7T)..." />
+            <input type="text" id="searchInput" class="search-input" autocomplete="off" placeholder="Rechercher un lieu, adresse ou code postal (ex. H2X, J4Y, H7T)..." aria-label="Rechercher un lieu, une adresse ou un code postal" />
+            <button type="button" class="search-clear-btn" id="clearSearchBtn" aria-label="Effacer" hidden style="display:none;">✕</button>
           </div>
-          <button class="btn btn-primary" id="searchGeoBtn" title="Chercher cette adresse / code postal">🔍</button>
+          <button type="button" class="btn btn-primary" id="searchGeoBtn" title="Chercher cette adresse / code postal" aria-label="Chercher cette adresse ou ce code postal">🔍</button>
         </div>
 
         <div class="geo-row">
-          <button class="btn" id="locateBtn">📍 <span data-i18n="my_location">Ma position</span></button>
+          <button type="button" class="btn" id="locateBtn">📍 <span data-i18n="my_location">Ma position</span></button>
           <select id="radiusSelect" class="lang-select" aria-label="Rayon">
             <option value="0" data-i18n="any_distance">Toute distance</option>
             <option value="2">≤ 2 km</option>
@@ -73,14 +81,31 @@
             <option value="montreal">Montréal</option>
             <option value="rive-sud">Rive-Sud</option>
             <option value="rive-nord">Rive-Nord / Laval</option>
+            <option value="vaudreuil">Vaudreuil-Soulanges</option>
           </select>
-          <button class="btn" id="verifiedOnlyBtn">✅ <span data-i18n="verified_only">Vérifiés</span></button>
+          <button type="button" class="btn" id="verifiedOnlyBtn" aria-pressed="false">✅ <span data-i18n="verified_only">Vérifiés</span></button>
+        </div>
+
+        <div class="subfilters-row">
+          <select id="citySelect" class="lang-select" aria-label="Ville">
+            <option value="all" data-i18n="all_cities">Toutes les villes</option>
+          </select>
+          <select id="accessSelect" class="lang-select" aria-label="Niveau d'accessibilité">
+            <option value="all" data-i18n="access_all">Tous niveaux</option>
+            <option value="full" data-i18n="access_full">100 % sans marche</option>
+            <option value="partial" data-i18n="access_partial">Accès partiel</option>
+          </select>
+          <select id="sortSelect" class="lang-select" aria-label="Trier les résultats">
+            <option value="verified" data-i18n="sort_verified">Tri : Vérifiés</option>
+            <option value="distance" data-i18n="sort_distance">Tri : Proximité</option>
+            <option value="az" data-i18n="sort_az">Tri : A → Z</option>
+          </select>
         </div>
 
         <div>
           <div class="section-label">
             <span data-i18n="categories_label">Catégories (Soins, AVD, Loisirs...)</span>
-            <button class="filter-toggle-btn" id="resetFiltersBtn" data-i18n="reset">Réinitialiser</button>
+            <button type="button" class="filter-toggle-btn" id="resetFiltersBtn" data-i18n="reset">Réinitialiser</button>
           </div>
           <div class="chips" id="categoryChips"></div>
         </div>
@@ -88,69 +113,106 @@
         <div>
           <div class="section-label">
             <span data-i18n="accessibility_label">Critères d'accessibilité</span>
-            <button class="filter-toggle-btn" id="toggleAccBtn">▾</button>
+            <button type="button" class="filter-toggle-btn" id="toggleAccBtn" aria-expanded="true" aria-controls="featureChips" aria-label="Afficher ou masquer les critères d'accessibilité">▾</button>
           </div>
           <div class="chips" id="featureChips"></div>
+        </div>
+
+        <div class="print-note-bar">
+          <input type="text" id="printNoteInput" class="search-input" placeholder="Note ou titre pour la fiche patient (optionnel)..." aria-label="Note ou titre pour la fiche patient" />
         </div>
       </div>
 
       <div class="results-bar">
-        <span id="resultsCount">0 lieux</span>
+        <span id="resultsCount" aria-live="polite">0 lieux</span>
         <span id="activeGeoNote"></span>
       </div>
 
-      <div class="results-list" id="resultsList"></div>
+      <div class="results-list" id="resultsList" tabindex="-1"></div>
     </aside>
 
     <main class="map-pane">
-      <div id="map"></div>
-      <div class="map-floating-bar">
-        <button class="btn" id="resetMapBtn">🗺️ <span data-i18n="recenter">Recentrer</span></button>
+      <div class="map-pick-banner" id="mapPickBanner" role="status" aria-live="polite" hidden style="display:none;">
+        <span data-i18n="pick_on_map_hint">Cliquez sur la carte pour placer l'épingle du lieu...</span>
+        <button type="button" class="btn" id="cancelPickMapBtn">✕ <span data-i18n="detail_close">Fermer</span></button>
       </div>
+
+      <div id="map"></div>
+
+      <div class="map-floating-bar">
+        <button type="button" class="btn" id="resetMapBtn">🗺️ <span data-i18n="recenter">Recentrer</span></button>
+      </div>
+
+      <div class="map-legend collapsed" id="mapLegend" aria-label="Légende de la carte">
+        <button type="button" class="map-legend-toggle" id="mapLegendToggle" aria-expanded="false" aria-controls="mapLegendBody">
+          <span>🗺️ <span data-i18n="legend_title">Légende</span></span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="map-legend-body" id="mapLegendBody"></div>
+      </div>
+
+      <aside class="detail-drawer" id="detailDrawer" role="region" aria-label="Fiche détaillée du lieu" aria-hidden="true"></aside>
     </main>
   </div>
 
-  <nav class="mobile-nav">
-    <button class="btn btn-primary" id="mobListBtn">📋 <span data-i18n="list_view">Liste</span></button>
-    <button class="btn" id="mobMapBtn">🗺️ <span data-i18n="map_view">Carte</span></button>
+  <nav class="mobile-nav" aria-label="Basculer entre liste et carte">
+    <button type="button" class="btn btn-primary" id="mobListBtn">📋 <span data-i18n="list_view">Liste</span></button>
+    <button type="button" class="btn" id="mobMapBtn">🗺️ <span data-i18n="map_view">Carte</span></button>
   </nav>
 </div>
 
 <!-- Modal Suggérer un lieu -->
 <div class="modal-backdrop" id="suggestModal">
-  <div class="modal" role="dialog" aria-modal="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="suggestModalTitle">
     <div class="modal-header">
-      <h2>➕ <span data-i18n="suggest_title">Suggérer un lieu accessible</span></h2>
-      <button class="btn" onclick="closeModal('suggestModal')">✕</button>
+      <h2 id="suggestModalTitle">➕ <span data-i18n="suggest_title">Suggérer un lieu accessible</span></h2>
+      <button type="button" class="btn" onclick="closeModal('suggestModal')" aria-label="Fermer">✕</button>
     </div>
     <form id="suggestForm">
       <div class="form-grid">
         <div class="form-field full">
-          <label data-i18n="place_name">Nom de l'établissement *</label>
+          <label for="sName" data-i18n="place_name">Nom de l'établissement *</label>
           <input type="text" id="sName" required placeholder="Ex. Clinique d'optométrie..." />
         </div>
         <div class="form-field">
-          <label data-i18n="category">Catégorie</label>
+          <label for="sCategory" data-i18n="category">Catégorie</label>
           <select id="sCategory"></select>
         </div>
         <div class="form-field">
-          <label data-i18n="region">Secteur</label>
+          <label for="sRegion" data-i18n="region">Secteur</label>
           <select id="sRegion">
             <option value="montreal">Montréal</option>
             <option value="rive-sud">Rive-Sud</option>
             <option value="rive-nord">Rive-Nord / Laval</option>
+            <option value="vaudreuil">Vaudreuil-Soulanges</option>
           </select>
         </div>
-        <div class="form-field full">
-          <label data-i18n="address">Adresse complète *</label>
-          <input type="text" id="sAddress" required placeholder="Ex. 1234, boul. Taschereau, Brossard, QC" />
+        <div class="form-field">
+          <label for="sAccessLevel">Niveau d'accessibilité</label>
+          <select id="sAccessLevel">
+            <option value="full" data-i18n="access_full">100 % sans marche</option>
+            <option value="partial" data-i18n="access_partial">Accès partiel</option>
+          </select>
         </div>
         <div class="form-field">
-          <label data-i18n="phone">Téléphone</label>
+          <label for="sHours" data-i18n="hours_label">Horaires</label>
+          <input type="text" id="sHours" placeholder="Ex. Lun–Ven 8h–17h, 24/7..." />
+        </div>
+        <div class="form-field full">
+          <label for="sAddress" data-i18n="address">Adresse complète *</label>
+          <input type="text" id="sAddress" required placeholder="Ex. 1234, boul. Taschereau, Brossard, QC" />
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+            <button type="button" class="btn" id="sLocateAddrBtn">📍 <span data-i18n="locate_address_btn">Localiser l'adresse</span></button>
+            <button type="button" class="btn" id="sPickMapBtn">🗺️ <span data-i18n="pick_on_map_btn">Placer sur la carte</span></button>
+          </div>
+          <div id="sCoordsNote" aria-live="polite" style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;"></div>
+        </div>
+        <div class="form-field">
+          <label for="sPhone" data-i18n="phone">Téléphone</label>
           <input type="text" id="sPhone" placeholder="514-..." />
         </div>
         <div class="form-field">
-          <label data-i18n="website">Site web</label>
+          <label for="sWebsite" data-i18n="website">Site web</label>
           <input type="url" id="sWebsite" placeholder="https://..." />
         </div>
         <div class="form-field full">
@@ -158,7 +220,7 @@
           <div class="chips" id="suggestFeatures"></div>
         </div>
         <div class="form-field full">
-          <label data-i18n="description">Description utile pour les patients</label>
+          <label for="sDesc" data-i18n="description">Description utile pour les patients</label>
           <textarea id="sDesc" rows="3" placeholder="Ex. Rampe douce à l'entrée arrière, stationnement réservé, toilette large..."></textarea>
         </div>
       </div>
@@ -172,16 +234,16 @@
 
 <!-- Modal Info & Sources -->
 <div class="modal-backdrop" id="infoModal">
-  <div class="modal" role="dialog" aria-modal="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
     <div class="modal-header">
-      <h2>ℹ️ Sources & Mise à jour hebdomadaire</h2>
-      <button class="btn" onclick="closeModal('infoModal')">✕</button>
+      <h2 id="infoModalTitle">ℹ️ Sources & Mise à jour hebdomadaire</h2>
+      <button type="button" class="btn" onclick="closeModal('infoModal')" aria-label="Fermer">✕</button>
     </div>
     <div id="infoContent" style="font-size:0.9rem;"></div>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
