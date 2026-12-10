@@ -180,9 +180,9 @@ select.lang-select {
 .controls-panel {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
-  padding: 12px 14px;
-  display: flex; flex-direction: column; gap: 10px;
-  max-height: 55vh; overflow-y: auto;
+  padding: 10px 14px;
+  display: flex; flex-direction: column; gap: 8px;
+  max-height: 46vh; overflow-y: auto;
 }
 
 .search-row { display: flex; gap: 6px; }
@@ -421,6 +421,7 @@ select.lang-select {
 [data-theme="dark"] .leaflet-control-attribution {
   background: rgba(15, 23, 42, 0.82); color: #94a3b8;
 }
+[data-theme="dark"] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.92); }
 [data-theme="dark"] .leaflet-control-attribution a { color: #5eead4; }
 [data-theme="contrast"] .leaflet-tile-pane { filter: contrast(1.45) grayscale(0.4); }
 [data-theme="contrast"] .leaflet-popup-content-wrapper,
