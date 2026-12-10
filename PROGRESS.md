@@ -4,3 +4,4 @@
 - 2026-12-09 | T3-design-et-langues | Antigravity | gemini-4-hydrogen-medium | aucun relais | SUCCÈS (vérifié) | `feat/design-et-langues` -> `feat/amelioration-map-adaptee`
 - 2026-12-09 | T1-collecte-osm | Antigravity | gemini-4-neon-medium | aucun relais | SUCCÈS (vérifié, 1853 lieux OSM sur 2/10 secteurs testés) | `feat/collecte-osm` -> `feat/amelioration-map-adaptee`
 - 2026-12-09 | T2-lieux-verifies | Antigravity | gemini-4-neon-medium | aucun relais | SUCCÈS (vérifié, 283 lieux vérifiés sur 4 régions et 12 catégories) | `feat/lieux-verifies` -> `feat/amelioration-map-adaptee`
+- 2026-12-09 | T4-logique-carte-ux | Antigravity | gemini-4-neon-high | aucun relais | SUCCÈS (vérifié, 8000 lieux filtrés en 42 ms) | `feat/logique-carte-ux` -> `feat/amelioration-map-adaptee`

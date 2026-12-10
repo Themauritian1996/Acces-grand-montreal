@@ -72,7 +72,7 @@
       "track": "ui-logic",
       "dependsOn": ["T0-contrats"],
       "files": ["index.html", "js/app.js"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "T5-generation-base",
