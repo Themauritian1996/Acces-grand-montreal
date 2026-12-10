@@ -1,0 +1,96 @@
+{
+  "project": "Map Adaptée",
+  "routingPolicy": {
+    "parallelRotation": true,
+    "low": {
+      "primary": "agy",
+      "model": "gemini-4-hydrogen-medium",
+      "fallback": "claude",
+      "fallbackModel": "haiku"
+    },
+    "medium": {
+      "primary": "agy",
+      "model": "gemini-4-neon-medium",
+      "fallback": "claude",
+      "fallbackModel": "sonnet"
+    },
+    "high": {
+      "primary": "agy",
+      "model": "gemini-4-neon-high",
+      "fallback": "claude",
+      "fallbackModel": "opus"
+    }
+  },
+  "contracts": {
+    "doc": "docs/CONTRACTS.md",
+    "categories": ["soins", "pharmacie", "avd", "services", "resto", "loisirs", "parcs", "sports", "transport", "hebergement", "education", "toilettes"],
+    "regions": ["montreal", "rive-sud", "rive-nord", "vaudreuil"],
+    "accessLevels": ["full", "partial"],
+    "verifyCommand": "bash scripts/verify.sh"
+  },
+  "tasks": [
+    {
+      "id": "T0-contrats",
+      "title": "Préparation de l'architecture, rangement data/scripts et contrats partagés",
+      "complexity": "medium",
+      "track": "shared",
+      "dependsOn": [],
+      "files": ["docs/CONTRACTS.md", "scripts/check_integrity.py", "scripts/verify-project.sh", ".github/workflows/ci.yml", "index.html", "css/styles.css", "js/i18n.js", "js/fallback.js", "js/app.js", "data/*", "scripts/update_places.py"],
+      "passes": true
+    },
+    {
+      "id": "T1-collecte-osm",
+      "title": "Collecte maximale des lieux accessibles du Grand Montréal et mise à jour hebdomadaire GitHub Actions",
+      "complexity": "medium",
+      "track": "data-pipeline",
+      "dependsOn": ["T0-contrats"],
+      "files": ["scripts/update_places.py", ".github/workflows/update-places.yml"],
+      "passes": true
+    },
+    {
+      "id": "T2-lieux-verifies",
+      "title": "Enrichissement de la base vérifiée à 260+ lieux clés (Montréal, Rive-Sud, Laval, Rive-Nord, Vaudreuil, REM/STM)",
+      "complexity": "medium",
+      "track": "curated-data",
+      "dependsOn": ["T0-contrats"],
+      "files": ["data/curated_places.json", "data/custom_places.csv"],
+      "passes": true
+    },
+    {
+      "id": "T3-design-et-langues",
+      "title": "Design accessible WCAG AA (cibles >= 44px), tiroir mobile, légende, impression et traductions 7 langues",
+      "complexity": "low",
+      "track": "ui-styles-i18n",
+      "dependsOn": ["T0-contrats"],
+      "files": ["css/styles.css", "js/i18n.js"],
+      "passes": true
+    },
+    {
+      "id": "T4-logique-carte-ux",
+      "title": "Recherche sans accents, filtre ville/niveau, tri, fiche Street View/horaires, suggestion géolocalisée et URL partageables",
+      "complexity": "high",
+      "track": "ui-logic",
+      "dependsOn": ["T0-contrats"],
+      "files": ["index.html", "js/app.js"],
+      "passes": true
+    },
+    {
+      "id": "T5-generation-base",
+      "title": "Exécution réelle de la collecte massive dans data/places.json, mise à jour fallback, tests unitaires et README",
+      "complexity": "low",
+      "track": "integration",
+      "dependsOn": ["T1-collecte-osm", "T2-lieux-verifies", "T3-design-et-langues", "T4-logique-carte-ux"],
+      "files": ["data/places.json", "js/fallback.js", "tests/test_data_and_app.py", "README.md"],
+      "passes": true
+    },
+    {
+      "id": "T6-qa-guard",
+      "title": "Revue croisée finale qa-guard (WCAG AA, sécurité, non-régression, aperçu navigateur) et ouverture de la PR",
+      "complexity": "high",
+      "track": "qa",
+      "dependsOn": ["T5-generation-base"],
+      "files": [],
+      "passes": true
+    }
+  ]
+}
