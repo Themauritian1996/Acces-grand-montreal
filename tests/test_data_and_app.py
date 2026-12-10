@@ -217,6 +217,22 @@ class TestAppFrontEnd(unittest.TestCase):
         self.assertIsNotNone(safe_url_match, "Fonction safeUrl introuvable dans js/app.js")
         self.assertNotIn("window.location.origin", safe_url_match.group(0))
 
+    def test_map_initialization_and_free_tiles(self):
+        app_path = os.path.join(ROOT_DIR, "js", "app.js")
+        with open(app_path, encoding="utf-8") as f:
+            app_js = f.read()
+
+        # Garantit que L.map définit maxZoom et charge les tuiles avant markerClusterGroup (évite le crash Leaflet)
+        self.assertIn("maxZoom: 19", app_js)
+        tile_pos = app_js.find("applyTileLayer();")
+        cluster_pos = app_js.find("map.addLayer(clusterGroup);")
+        self.assertGreater(tile_pos, 0)
+        self.assertGreater(cluster_pos, tile_pos, "applyTileLayer() doit précéder map.addLayer(clusterGroup)")
+
+        # Garantit l'utilisation des tuiles OpenStreetMap gratuites sans clé API (et non CARTO payant)
+        self.assertIn("tile.openstreetmap.org", app_js)
+        self.assertNotIn("basemaps.cartocdn.com", app_js)
+
 
 if __name__ == "__main__":
     unittest.main()

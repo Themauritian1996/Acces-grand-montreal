@@ -34,7 +34,7 @@ const FEATURES = [
 
 const I18N = {
   fr: {
-    subtitle: "Montréal • Rive-Sud • Rive-Nord",
+    subtitle: "Montréal • Rive-Sud • Rive-Nord • Vaudreuil-Soulanges",
     theme_light: "Clair", theme_dark: "Sombre", theme_contrast: "Contraste",
     favorites: "Favoris", print_sheet: "Fiche patient", share: "Partager", suggest: "Suggérer",
     search_ph: "Lieu, adresse ou code postal (ex. H2X, J4Y, H7T)...",
@@ -75,7 +75,7 @@ const I18N = {
     legend_title: "Légende"
   },
   en: {
-    subtitle: "Montreal • South Shore • North Shore",
+    subtitle: "Montreal • South Shore • North Shore • Vaudreuil-Soulanges",
     theme_light: "Light", theme_dark: "Dark", theme_contrast: "Contrast",
     favorites: "Favorites", print_sheet: "Patient Sheet", share: "Share", suggest: "Suggest",
     search_ph: "Place, address or postal code (e.g. H2X, J4Y, H7T)...",
@@ -116,7 +116,7 @@ const I18N = {
     legend_title: "Legend"
   },
   zh: {
-    subtitle: "蒙特利尔 • 南岸 • 北岸",
+    subtitle: "蒙特利尔 • 南岸 • 北岸 • 沃德勒伊-苏朗日",
     theme_light: "浅色", theme_dark: "深色", theme_contrast: "高对比",
     favorites: "收藏", print_sheet: "打印清单", share: "分享", suggest: "推荐地点",
     search_ph: "搜索地点、地址或邮编 (例如 H2X, J4Y)...",
@@ -154,7 +154,7 @@ const I18N = {
     legend_title: "图例"
   },
   vi: {
-    subtitle: "Montréal • Bờ Nam • Bờ Bắc",
+    subtitle: "Montréal • Bờ Nam • Bờ Bắc • Vaudreuil-Soulanges",
     theme_light: "Sáng", theme_dark: "Tối", theme_contrast: "Tương phản",
     favorites: "Yêu thích", print_sheet: "In phiếu", share: "Chia sẻ", suggest: "Đề xuất",
     search_ph: "Tìm địa điểm, địa chỉ hoặc mã bưu điện (VD: H2X, J4Y)...",
@@ -192,7 +192,7 @@ const I18N = {
     legend_title: "Chú giải"
   },
   ar: {
-    subtitle: "مونتريال • الضفة الجنوبية • الضفة الشمالية",
+    subtitle: "مونتريال • الضفة الجنوبية • الضفة الشمالية • فودروي-سولانج",
     theme_light: "فاتح", theme_dark: "داكن", theme_contrast: "تباين عالٍ",
     favorites: "المفضلة", print_sheet: "طباعة للمريض", share: "مشاركة", suggest: "اقتراح مكان",
     search_ph: "ابحث عن مكان أو عنوان أو رمز بريدي (H2X, J4Y)...",
@@ -230,7 +230,7 @@ const I18N = {
     legend_title: "دليل الخريطة"
   },
   es: {
-    subtitle: "Montreal • Rive-Sud • Rive-Nord",
+    subtitle: "Montreal • Rive-Sud • Rive-Nord • Vaudreuil-Soulanges",
     theme_light: "Claro", theme_dark: "Oscuro", theme_contrast: "Contraste",
     favorites: "Favoritos", print_sheet: "Ficha paciente", share: "Compartir", suggest: "Sugerir",
     search_ph: "Lugar, dirección o código postal (ej. H2X, J4Y)...",
@@ -268,7 +268,7 @@ const I18N = {
     legend_title: "Leyenda"
   },
   ht: {
-    subtitle: "Monreyal • Rive-Sud • Rive-Nord",
+    subtitle: "Monreyal • Rive-Sud • Rive-Nord • Vaudreuil-Soulanges",
     theme_light: "Klè", theme_dark: "Fènwa", theme_contrast: "Kontras",
     favorites: "Favori", print_sheet: "Enprime fich", share: "Pataje", suggest: "Sijere",
     search_ph: "Chèche yon kote, adrès oswa kòd postal (H2X, J4Y)...",

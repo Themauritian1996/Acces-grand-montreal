@@ -331,14 +331,15 @@ window.copyAddress = async function(id) {
 // ---------------------------------------------------------------------------
 
 function initMap() {
-  map = L.map("map", { zoomControl: true }).setView([45.515, -73.60], 11);
+  if (typeof L === "undefined") return;
+  map = L.map("map", { zoomControl: true, maxZoom: 19, minZoom: 8 }).setView([45.515, -73.60], 11);
+  applyTileLayer();
   clusterGroup = L.markerClusterGroup({
     chunkedLoading: true,
     maxClusterRadius: 50,
     disableClusteringAtZoom: 16
   });
   map.addLayer(clusterGroup);
-  applyTileLayer();
 
   map.on("popupopen", e => {
     const container = e.popup && e.popup.getElement();
@@ -360,15 +361,8 @@ function initMap() {
 function applyTileLayer() {
   if (!map) return;
   if (tileLayer) map.removeLayer(tileLayer);
-  let url = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
-  if (state.theme === "dark") {
-    url = "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png";
-  } else if (state.theme === "contrast") {
-    url = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
-  }
-  tileLayer = L.tileLayer(url, {
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
-    subdomains: "abcd",
+  tileLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
     maxZoom: 19
   }).addTo(map);
 }
@@ -789,7 +783,14 @@ function renderDetailDrawer(id) {
     return f ? `<span class="feat-tag">${f.icon} ${escapeHtml(featLabel(fid))}</span>` : "";
   }).join("");
 
-  const regionCityLine = [regionLabel(p.region), p.city, p.borough].filter(Boolean).join(" • ");
+  const seenLocParts = new Set();
+  const regionCityLine = [regionLabel(p.region), p.city, p.borough].filter(part => {
+    if (!part) return false;
+    const key = normText(part);
+    if (seenLocParts.has(key)) return false;
+    seenLocParts.add(key);
+    return true;
+  }).join(" • ");
 
   drawer.innerHTML = `
     <div class="detail-header">
@@ -1366,17 +1367,17 @@ function renderInfoModal() {
 // ---------------------------------------------------------------------------
 
 document.addEventListener("DOMContentLoaded", () => {
-  initMap();
+  try {
+    initMap();
+  } catch (err) {
+    console.error("Map init warning:", err);
+  }
   readUrlParams();
 
-  // Map legend initial state: open on desktop, collapsed on small screens
+  // Map legend toggle (collapsed by default so map & detail drawer stay unobstructed)
   const mapLegend = document.getElementById("mapLegend");
   const mapLegendToggle = document.getElementById("mapLegendToggle");
   if (mapLegend && mapLegendToggle) {
-    if (window.innerWidth > 900) {
-      mapLegend.classList.remove("collapsed");
-      mapLegendToggle.setAttribute("aria-expanded", "true");
-    }
     mapLegendToggle.onclick = () => {
       const collapsed = mapLegend.classList.toggle("collapsed");
       mapLegendToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");

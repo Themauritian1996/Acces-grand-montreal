@@ -8,6 +8,12 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "weekly-places-and-pages"
+  cancel-in-progress: false
 
 jobs:
   update-places:
@@ -21,18 +27,51 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Installer Node 22 pour la vérification JS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: Collecter les lieux accessibles (OpenStreetMap + base vérifiée)
         run: python scripts/update_places.py
 
-      - name: Vérifier l'intégrité des données et de l'application
+      - name: Vérifier l'intégrité des données et les tests automatisés
         run: bash scripts/verify.sh
 
-      - name: Enregistrer et pousser la mise à jour si modifiée
+      - name: Enregistrer et pousser la mise à jour sur main si modifiée
         run: |
-          git diff --quiet data/places.json || (
-            git config user.name "github-actions[bot]" &&
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com" &&
-            git add data/places.json &&
-            git commit -m "chore(data): mise à jour hebdomadaire des lieux accessibles" &&
+          if ! git diff --quiet data/places.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/places.json
+            git commit -m "chore(data): mise à jour hebdomadaire des lieux accessibles"
             git push
-          )
+          else
+            echo "Aucun changement détecté dans data/places.json."
+          fi
+
+      - name: Préparer les fichiers publics actualisés pour GitHub Pages
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r css js data _site/
+          touch _site/.nojekyll
+
+      - name: Configurer GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Préparer l'archive du site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+  deploy-pages:
+    needs: update-places
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publier immédiatement la mise à jour sur le site public
+        id: deployment
+        uses: actions/deploy-pages@v4
