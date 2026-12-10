@@ -45,7 +45,7 @@
       "track": "data-pipeline",
       "dependsOn": ["T0-contrats"],
       "files": ["scripts/update_places.py", ".github/workflows/update-places.yml"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "T2-lieux-verifies",

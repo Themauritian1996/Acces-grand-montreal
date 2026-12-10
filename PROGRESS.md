@@ -2,3 +2,4 @@
 
 - 2026-12-09 | T0-contrats | Coordinateur Antigravity | Gemini 4 Carbon (High) | aucun relais | SUCCÈS (vérifié) | `feat/amelioration-map-adaptee`
 - 2026-12-09 | T3-design-et-langues | Antigravity | gemini-4-hydrogen-medium | aucun relais | SUCCÈS (vérifié) | `feat/design-et-langues` -> `feat/amelioration-map-adaptee`
+- 2026-12-09 | T1-collecte-osm | Antigravity | gemini-4-neon-medium | aucun relais | SUCCÈS (vérifié, 1853 lieux OSM sur 2/10 secteurs testés) | `feat/collecte-osm` -> `feat/amelioration-map-adaptee`
