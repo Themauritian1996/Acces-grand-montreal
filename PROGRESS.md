@@ -6,3 +6,5 @@
 - 2026-12-09 | T2-lieux-verifies | Antigravity | gemini-4-neon-medium | aucun relais | SUCCÈS (vérifié, 283 lieux vérifiés sur 4 régions et 12 catégories) | `feat/lieux-verifies` -> `feat/amelioration-map-adaptee`
 - 2026-12-09 | T4-logique-carte-ux | Antigravity | gemini-4-neon-high | aucun relais | SUCCÈS (vérifié, 8000 lieux filtrés en 42 ms) | `feat/logique-carte-ux` -> `feat/amelioration-map-adaptee`
 - 2026-12-09 | T5-generation-base | Antigravity | gemini-4-neon-low | aucun relais | SUCCÈS (vérifié, 2744 lieux enregistrés, 12/12 tests unitaires verts) | `feat/generation-base` -> `feat/amelioration-map-adaptee`
+- 2026-12-09 | T5-correctifs-qa | Antigravity | gemini-4-neon-low | aucun relais | SUCCÈS (vérifié, correctifs B1-B4 WCAG AA/44px/safeUrl, 13/13 tests verts) | `feat/generation-base` -> `feat/amelioration-map-adaptee`
+- 2026-12-09 | T6-qa-guard | Antigravity (session neuve) | gemini-4-neon-high | aucun relais | PASS (contre-audit indépendant validé, 13/13 tests verts) | `feat/amelioration-map-adaptee`

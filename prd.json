@@ -90,7 +90,7 @@
       "track": "qa",
       "dependsOn": ["T5-generation-base"],
       "files": [],
-      "passes": false
+      "passes": true
     }
   ]
 }
