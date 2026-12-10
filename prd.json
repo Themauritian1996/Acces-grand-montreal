@@ -54,7 +54,7 @@
       "track": "curated-data",
       "dependsOn": ["T0-contrats"],
       "files": ["data/curated_places.json", "data/custom_places.csv"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "T3-design-et-langues",
