@@ -63,7 +63,7 @@
       "track": "ui-styles-i18n",
       "dependsOn": ["T0-contrats"],
       "files": ["css/styles.css", "js/i18n.js"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "T4-logique-carte-ux",
