@@ -173,7 +173,7 @@ function escapeHtml(str) {
 function safeUrl(raw) {
   if (!raw) return "";
   try {
-    const u = new URL(String(raw).trim(), window.location.origin);
+    const u = new URL(String(raw).trim());
     if (u.protocol === "http:" || u.protocol === "https:") return u.href;
   } catch (_) {}
   return "";
@@ -906,11 +906,11 @@ function buildPopupHtml(p) {
       <p style="margin:6px 0; font-size:12.5px;">${escapeHtml(truncateText(desc, 160))}</p>
       ${feats ? `<div style="font-size:11.5px; opacity:0.85; margin-bottom:6px;">♿ ${escapeHtml(feats)}</div>` : ""}
       <div style="display:flex; gap:8px; flex-wrap:wrap; font-size:12.5px; font-weight:600; align-items:center;">
-        <button type="button" class="filter-toggle-btn" data-popup-action="detail" data-place-id="${escapeHtml(p.id)}">📄 Fiche complète</button>
-        <a href="${gmaps}" target="_blank" rel="noopener noreferrer">🧭 ${escapeHtml(t("directions", "Itinéraire"))}</a>
-        <a href="${streetView}" target="_blank" rel="noopener noreferrer">🛣️ ${escapeHtml(t("street_view", "Street View"))}</a>
-        ${cleanWeb ? `<a href="${escapeHtml(cleanWeb)}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(t("website_lbl", "Site web"))}</a>` : ""}
-        <button type="button" class="filter-toggle-btn" data-popup-action="fav" data-place-id="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("favorites", "Favoris"))}">${isFav ? "❤️" : "🤍"}</button>
+        <button type="button" class="filter-toggle-btn" data-popup-action="detail" data-place-id="${escapeHtml(p.id)}">📄 ${escapeHtml(t("details_btn", "Fiche complète"))}</button>
+        <a class="card-action-btn" href="${gmaps}" target="_blank" rel="noopener noreferrer">🧭 ${escapeHtml(t("directions", "Itinéraire"))}</a>
+        <a class="card-action-btn" href="${streetView}" target="_blank" rel="noopener noreferrer">🛣️ ${escapeHtml(t("street_view", "Street View"))}</a>
+        ${cleanWeb ? `<a class="card-action-btn" href="${escapeHtml(cleanWeb)}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(t("website_lbl", "Site web"))}</a>` : ""}
+        <button type="button" class="filter-toggle-btn" data-popup-action="fav" data-place-id="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("favorites", "Favoris"))}" aria-pressed="${isFav ? "true" : "false"}">${isFav ? "❤️" : "🤍"}</button>
       </div>
     </div>
   `;
@@ -1626,7 +1626,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     await ensureSuggestCoords();
     const p = buildSuggestPayload();
-    const csvLine = `"${p.name.replace(/"/g, '""')}",${p.category},${p.region},"${p.city.replace(/"/g, '""')}","${p.address.replace(/"/g, '""')}",${p.lat},${p.lng},"${p.phone.replace(/"/g, '""')}","${p.website.replace(/"/g, '""')}","${p.features.join("|")}","${p.desc_fr.replace(/"/g, '""')}","${p.desc_en.replace(/"/g, '""')}"`;
+    const csvLine = `"${p.name.replace(/"/g, '""')}",${p.category},${p.region},"${p.city.replace(/"/g, '""')}","${p.address.replace(/"/g, '""')}",${p.lat},${p.lng},"${p.phone.replace(/"/g, '""')}","${p.website.replace(/"/g, '""')}","${p.features.join("|")}","${p.desc_fr.replace(/"/g, '""')}","${p.desc_en.replace(/"/g, '""')}","${p.access_level || "full"}","${(p.hours || "").replace(/"/g, '""')}"`;
     await copyTextToClipboard(csvLine);
     showToast("📋 Ligne CSV copiée ! Collez-la dans data/custom_places.csv sur GitHub.");
   };
