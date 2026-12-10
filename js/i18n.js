@@ -57,7 +57,22 @@ const I18N = {
       step_free: "Plain-pied", ramp: "Rampe d'accès", auto_door: "Porte auto.",
       toilet: "Toilette adaptée", parking: "Stat. réservé", elevator: "Ascenseur",
       wide_aisles: "Allées larges", hoist_lift: "Mise à l'eau / Lève-pers.", sensory_tactile: "Repères tactiles / Calme"
-    }
+    },
+    regions: {
+      montreal: "Montréal", "rive-sud": "Rive-Sud", "rive-nord": "Rive-Nord / Laval", vaudreuil: "Vaudreuil-Soulanges / Ouest"
+    },
+    all_cities: "Toutes les villes",
+    access_all: "Tous niveaux", access_full: "100 % sans marche", access_partial: "Accès partiel",
+    badge_full: "100 % accessible", badge_partial: "Accès partiel",
+    sort_verified: "Tri : Vérifiés", sort_distance: "Tri : Plus proches", sort_az: "Tri : A → Z",
+    clear_search: "Effacer la recherche", street_view: "Street View (entrée)",
+    copy_address: "Copier l'adresse", copied_toast: "📋 Adresse copiée !",
+    share_place: "Partager ce lieu", link_copied_toast: "🔗 Lien direct copié !",
+    hours_label: "Horaires", detail_close: "Fermer", details_btn: "Fiche complète",
+    locate_address_btn: "📍 Localiser l'adresse", pick_on_map_btn: "🗺️ Placer sur la carte",
+    pick_on_map_hint: "Touchez ou cliquez sur la carte pour placer l'épingle du lieu (Échap pour annuler)",
+    print_note_placeholder: "Titre ou note personnalisée pour la fiche patient imprimée...",
+    legend_title: "Légende"
   },
   en: {
     subtitle: "Montreal • South Shore • North Shore",
@@ -83,7 +98,22 @@ const I18N = {
       step_free: "Step-free", ramp: "Ramp", auto_door: "Auto door",
       toilet: "Adapted toilet", parking: "Reserved parking", elevator: "Elevator",
       wide_aisles: "Wide aisles", hoist_lift: "Pool lift / Hoist", sensory_tactile: "Tactile / Quiet"
-    }
+    },
+    regions: {
+      montreal: "Montreal", "rive-sud": "South Shore", "rive-nord": "North Shore / Laval", vaudreuil: "Vaudreuil-Soulanges / West"
+    },
+    all_cities: "All cities",
+    access_all: "All access levels", access_full: "100% step-free", access_partial: "Partial access",
+    badge_full: "Fully accessible", badge_partial: "Partial access",
+    sort_verified: "Sort: Verified", sort_distance: "Sort: Nearest", sort_az: "Sort: A → Z",
+    clear_search: "Clear search", street_view: "Street View (entrance)",
+    copy_address: "Copy address", copied_toast: "📋 Address copied!",
+    share_place: "Share place", link_copied_toast: "🔗 Direct link copied!",
+    hours_label: "Hours", detail_close: "Close", details_btn: "Full details",
+    locate_address_btn: "📍 Locate address", pick_on_map_btn: "🗺️ Pick on map",
+    pick_on_map_hint: "Tap or click on the map to place the pin (Esc to cancel)",
+    print_note_placeholder: "Custom title or note for printed patient sheet...",
+    legend_title: "Legend"
   },
   zh: {
     subtitle: "蒙特利尔 • 南岸 • 北岸",
@@ -106,7 +136,22 @@ const I18N = {
     feats: {
       step_free: "无台阶入口", ramp: "坡道", auto_door: "自动门", toilet: "无障碍洗手间",
       parking: "无障碍车位", elevator: "电梯", wide_aisles: "宽通道", hoist_lift: "移位机/入水椅", sensory_tactile: "盲道/安静区"
-    }
+    },
+    regions: {
+      montreal: "蒙特利尔岛", "rive-sud": "南岸", "rive-nord": "北岸 / 拉瓦尔", vaudreuil: "沃德勒伊-苏朗日 / 西部"
+    },
+    all_cities: "所有城市",
+    access_all: "所有无障碍级别", access_full: "100% 无台阶", access_partial: "部分无障碍",
+    badge_full: "完全无障碍", badge_partial: "部分无障碍",
+    sort_verified: "排序：已核实", sort_distance: "排序：距离最近", sort_az: "排序：A → Z",
+    clear_search: "清除搜索", street_view: "街景（入口）",
+    copy_address: "复制地址", copied_toast: "📋 地址已复制！",
+    share_place: "分享此地点", link_copied_toast: "🔗 直达链接已复制！",
+    hours_label: "开放时间", detail_close: "关闭", details_btn: "完整详情",
+    locate_address_btn: "📍 定位地址", pick_on_map_btn: "🗺️ 在地图上标注",
+    pick_on_map_hint: "点击或轻触地图以放置地点图钉（按 Esc 取消）",
+    print_note_placeholder: "为打印的患者清单添加自定义标题或备注...",
+    legend_title: "图例"
   },
   vi: {
     subtitle: "Montréal • Bờ Nam • Bờ Bắc",
@@ -129,7 +174,22 @@ const I18N = {
     feats: {
       step_free: "Lối vào phẳng", ramp: "Đường dốc", auto_door: "Cửa tự động", toilet: "Nhà vệ sinh riêng",
       parking: "Đỗ xe ưu tiên", elevator: "Thang máy", wide_aisles: "Lối đi rộng", hoist_lift: "Thiết bị nâng", sensory_tactile: "Chỉ dẫn xúc giác"
-    }
+    },
+    regions: {
+      montreal: "Montréal", "rive-sud": "Bờ Nam", "rive-nord": "Bờ Bắc / Laval", vaudreuil: "Vaudreuil-Soulanges / Phía Tây"
+    },
+    all_cities: "Tất cả thành phố",
+    access_all: "Mọi mức tiếp cận", access_full: "100% không bậc thềm", access_partial: "Tiếp cận một phần",
+    badge_full: "Tiếp cận hoàn toàn", badge_partial: "Tiếp cận một phần",
+    sort_verified: "Sắp xếp: Đã xác minh", sort_distance: "Sắp xếp: Gần nhất", sort_az: "Sắp xếp: A → Z",
+    clear_search: "Xóa tìm kiếm", street_view: "Street View (lối vào)",
+    copy_address: "Sao chép địa chỉ", copied_toast: "📋 Đã sao chép địa chỉ!",
+    share_place: "Chia sẻ địa điểm", link_copied_toast: "🔗 Đã sao chép liên kết!",
+    hours_label: "Giờ mở cửa", detail_close: "Đóng", details_btn: "Chi tiết đầy đủ",
+    locate_address_btn: "📍 Định vị địa chỉ", pick_on_map_btn: "🗺️ Chọn trên bản đồ",
+    pick_on_map_hint: "Chạm hoặc nhấp vào bản đồ để đặt ghim địa điểm (Esc để hủy)",
+    print_note_placeholder: "Tiêu đề hoặc ghi chú tùy chỉnh cho phiếu in bệnh nhân...",
+    legend_title: "Chú giải"
   },
   ar: {
     subtitle: "مونتريال • الضفة الجنوبية • الضفة الشمالية",
@@ -152,7 +212,22 @@ const I18N = {
     feats: {
       step_free: "مدخل بدون درج", ramp: "منحدر", auto_door: "باب آلي", toilet: "دورة مياه مهيأة",
       parking: "موقف مخصص", elevator: "مصعد", wide_aisles: "ممرات واسعة", hoist_lift: "رافعة / مسبح مهيأ", sensory_tactile: "إشارات لمسية / هادئ"
-    }
+    },
+    regions: {
+      montreal: "مونتريال", "rive-sud": "الضفة الجنوبية", "rive-nord": "الضفة الشمالية / لافال", vaudreuil: "فودروي-سولانج / الغرب"
+    },
+    all_cities: "جميع المدن",
+    access_all: "جميع مستويات الوصول", access_full: "100% بدون درج", access_partial: "وصول جزئي",
+    badge_full: "مهيأ بالكامل", badge_partial: "وصول جزئي",
+    sort_verified: "الترتيب: الموثّقة", sort_distance: "الترتيب: الأقرب", sort_az: "الترتيب: أ ← ي",
+    clear_search: "مسح البحث", street_view: "عرض الشارع (المدخل)",
+    copy_address: "نسخ العنوان", copied_toast: "📋 تم نسخ العنوان!",
+    share_place: "مشاركة هذا المكان", link_copied_toast: "🔗 تم نسخ الرابط المباشر!",
+    hours_label: "ساعات العمل", detail_close: "إغلاق", details_btn: "التفاصيل الكاملة",
+    locate_address_btn: "📍 تحديد موقع العنوان", pick_on_map_btn: "🗺️ تحديد على الخريطة",
+    pick_on_map_hint: "انقر أو المس الخريطة لوضع دبوس المكان (Esc للإلغاء)",
+    print_note_placeholder: "عنوان أو ملاحظة مخصصة لورقة المريض المطبوعة...",
+    legend_title: "دليل الخريطة"
   },
   es: {
     subtitle: "Montreal • Rive-Sud • Rive-Nord",
@@ -175,7 +250,22 @@ const I18N = {
     feats: {
       step_free: "Sin escalones", ramp: "Rampa", auto_door: "Puerta auto.", toilet: "Baño adaptado",
       parking: "Estac. reservado", elevator: "Ascensor", wide_aisles: "Pasillos anchos", hoist_lift: "Grúa / Acceso piscina", sensory_tactile: "Táctil / Tranquilo"
-    }
+    },
+    regions: {
+      montreal: "Montreal", "rive-sud": "Rive-Sud", "rive-nord": "Rive-Nord / Laval", vaudreuil: "Vaudreuil-Soulanges / Oeste"
+    },
+    all_cities: "Todas las ciudades",
+    access_all: "Todos los niveles", access_full: "100 % sin escalones", access_partial: "Acceso parcial",
+    badge_full: "100 % accesible", badge_partial: "Acceso parcial",
+    sort_verified: "Orden: Verificados", sort_distance: "Orden: Más cercanos", sort_az: "Orden: A → Z",
+    clear_search: "Borrar búsqueda", street_view: "Street View (entrada)",
+    copy_address: "Copiar dirección", copied_toast: "📋 ¡Dirección copiada!",
+    share_place: "Compartir lugar", link_copied_toast: "🔗 ¡Enlace directo copiado!",
+    hours_label: "Horarios", detail_close: "Cerrar", details_btn: "Ficha completa",
+    locate_address_btn: "📍 Ubicar dirección", pick_on_map_btn: "🗺️ Marcar en el mapa",
+    pick_on_map_hint: "Toque o haga clic en el mapa para colocar el pin (Esc para cancelar)",
+    print_note_placeholder: "Título o nota personalizada para la ficha impresa del paciente...",
+    legend_title: "Leyenda"
   },
   ht: {
     subtitle: "Monreyal • Rive-Sud • Rive-Nord",
@@ -198,7 +288,22 @@ const I18N = {
     feats: {
       step_free: "San mach", ramp: "Ranp", auto_door: "Pòt otomatik", toilet: "Twalèt adapte",
       parking: "Pakin rezève", elevator: "Asansè", wide_aisles: "Koulwa laj", hoist_lift: "Aparèy leve", sensory_tactile: "Siy taktil / Kalm"
-    }
+    },
+    regions: {
+      montreal: "Monreyal", "rive-sud": "Rive-Sud", "rive-nord": "Rive-Nord / Laval", vaudreuil: "Vaudreuil-Soulanges / Lwès"
+    },
+    all_cities: "Tout vil yo",
+    access_all: "Tout nivo aksè", access_full: "100% san mach", access_partial: "Aksè pasyèl",
+    badge_full: "100% aksesib", badge_partial: "Aksè pasyèl",
+    sort_verified: "Triye: Verifye", sort_distance: "Triye: Pi pre", sort_az: "Triye: A → Z",
+    clear_search: "Efase rechèch la", street_view: "Street View (antre a)",
+    copy_address: "Kopye adrès la", copied_toast: "📋 Adrès la kopye!",
+    share_place: "Pataje kote sa a", link_copied_toast: "🔗 Lyen dirèk la kopye!",
+    hours_label: "Orè", detail_close: "Fèmen", details_btn: "Fich konplè",
+    locate_address_btn: "📍 Jwenn adrès la", pick_on_map_btn: "🗺️ Mete sou kat la",
+    pick_on_map_hint: "Tape oswa klike sou kat la pou mete zepeng lan (Esc pou anile)",
+    print_note_placeholder: "Tit oswa nòt pèsonalize pou fich pasyan an...",
+    legend_title: "Lejann"
   }
 };
 
@@ -235,8 +340,10 @@ const POSTAL_FSA = {
   H9G:[45.475,-73.835], H9H:[45.468,-73.867], H9J:[45.454,-73.869], H9K:[45.458,-73.908],
   H9P:[45.458,-73.764], H9R:[45.458,-73.821], H9S:[45.446,-73.760], H9W:[45.431,-73.873],
   H9X:[45.415,-73.938],
+  J0P:[45.455,-74.150],
   J3B:[45.308,-73.258], J3E:[45.588,-73.341], J3G:[45.567,-73.208], J3H:[45.558,-73.195],
-  J3L:[45.444,-73.296], J3N:[45.531,-73.285], J3V:[45.526,-73.345], J3X:[45.683,-73.437],
+  J3L:[45.444,-73.296], J3N:[45.531,-73.285], J3P:[46.038,-73.115], J3R:[46.038,-73.115],
+  J3V:[45.526,-73.345], J3X:[45.683,-73.437],
   J3Y:[45.492,-73.418], J3Z:[45.469,-73.401],
   J4B:[45.595,-73.449], J4G:[45.545,-73.485], J4H:[45.533,-73.495], J4J:[45.522,-73.485],
   J4K:[45.524,-73.509], J4L:[45.515,-73.475], J4M:[45.540,-73.460], J4N:[45.557,-73.465],
@@ -244,12 +351,14 @@ const POSTAL_FSA = {
   J4V:[45.493,-73.485], J4W:[45.468,-73.468], J4X:[45.450,-73.480], J4Y:[45.444,-73.445],
   J4Z:[45.475,-73.458],
   J5A:[45.374,-73.568], J5B:[45.374,-73.548], J5C:[45.402,-73.575], J5R:[45.415,-73.485],
-  J6A:[45.736,-73.468], J6E:[45.774,-73.440], J6J:[45.367,-73.748], J6K:[45.357,-73.719],
-  J6R:[45.332,-73.745], J6V:[45.716,-73.505], J6W:[45.702,-73.635], J6X:[45.688,-73.638],
+  J5W:[45.828,-73.425], J5Y:[45.742,-73.450], J5Z:[45.742,-73.450],
+  J6A:[45.736,-73.468], J6E:[46.023,-73.440], J6J:[45.367,-73.748], J6K:[45.357,-73.719],
+  J6N:[45.314,-73.875], J6R:[45.332,-73.745], J6S:[45.255,-74.130], J6T:[45.255,-74.130],
+  J6V:[45.716,-73.505], J6W:[45.702,-73.635], J6X:[45.688,-73.638],
   J6Y:[45.712,-73.666], J6Z:[45.664,-73.760],
   J7A:[45.637,-73.796], J7B:[45.668,-73.781], J7C:[45.676,-73.882], J7E:[45.641,-73.841],
   J7G:[45.614,-73.838], J7H:[45.626,-73.845], J7K:[45.747,-73.606], J7L:[45.747,-73.758],
   J7M:[45.764,-73.610], J7N:[45.662,-73.922], J7P:[45.541,-73.918], J7R:[45.565,-73.900],
-  J7V:[45.402,-74.035], J7W:[45.378,-73.972], J7X:[45.388,-74.018], J7Y:[45.779,-73.998], J7Z:[45.775,-74.005]
+  J7T:[45.402,-74.135], J7V:[45.402,-74.035], J7W:[45.378,-73.972], J7X:[45.388,-74.018], J7Y:[45.779,-73.998], J7Z:[45.775,-74.005]
 };
 
