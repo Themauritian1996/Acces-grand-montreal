@@ -81,7 +81,7 @@
       "track": "integration",
       "dependsOn": ["T1-collecte-osm", "T2-lieux-verifies", "T3-design-et-langues", "T4-logique-carte-ux"],
       "files": ["data/places.json", "js/fallback.js", "tests/test_data_and_app.py", "README.md"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "T6-qa-guard",
