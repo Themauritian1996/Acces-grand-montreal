@@ -1,5 +1,7 @@
-name: Déploiement du site public (GitHub Pages)
+name: Publication de la carte (vitrine publique)
 
+# Le code reste privé : seuls index.html, css, js et data/places.json sont
+# copiés dans le dépôt public « acces-grand-montreal-carte » (GitHub Pages).
 on:
   push:
     branches: [ main ]
@@ -7,38 +9,19 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: "publication-vitrine"
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  publish:
     runs-on: ubuntu-latest
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
 
-      - name: Préparer uniquement les fichiers publics du site
-        run: |
-          mkdir -p _site
-          cp index.html _site/
-          cp -r css js data _site/
-          touch _site/.nojekyll
-
-      - name: Configurer GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Préparer l'archive du site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "_site"
-
-      - name: Publier sur GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publier la carte dans la vitrine
+        env:
+          VITRINE_DEPLOY_KEY: ${{ secrets.VITRINE_DEPLOY_KEY }}
+        run: bash scripts/publish-vitrine.sh
