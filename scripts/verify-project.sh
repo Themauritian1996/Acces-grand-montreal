@@ -21,6 +21,7 @@ if command -v node >/dev/null 2>&1; then
   node --check js/fallback.js
   node --check js/i18n.js
   node --check js/app.js
+  for f in js/ext-*.js; do [ -f "$f" ] && node --check "$f"; done
   node -e '
     const fs = require("fs");
     const vm = require("vm");

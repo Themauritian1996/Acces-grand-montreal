@@ -197,6 +197,56 @@ function getDirectionsUrl(p) {
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.lat)},${encodeURIComponent(p.lng)}`;
 }
 
+// ---------------------------------------------------------------------------
+// Extensions (contrat partagé — voir docs/EXTENSIONS.md)
+// Chaque module js/ext-*.js s'ajoute à window.AGM_EXT :
+//   { id, placeActionsHtml(place, lang) -> string, onAction(action, placeId, btn) }
+// Les boutons d'extension portent data-ext-action="<id>:<action>" et data-place-id.
+// ---------------------------------------------------------------------------
+function getExtensions() {
+  return Array.isArray(window.AGM_EXT) ? window.AGM_EXT : [];
+}
+
+function extActionsHtml(p, where) {
+  return getExtensions().map(ext => {
+    if (!ext || typeof ext.placeActionsHtml !== "function") return "";
+    try { return ext.placeActionsHtml(p, state.lang, where) || ""; } catch (e) { console.warn("Extension", ext.id, e); return ""; }
+  }).join("");
+}
+
+function handleExtAction(btn) {
+  const raw = btn.getAttribute("data-ext-action") || "";
+  const sep = raw.indexOf(":");
+  if (sep < 1) return;
+  const extId = raw.slice(0, sep);
+  const action = raw.slice(sep + 1);
+  const ext = getExtensions().find(x => x && x.id === extId);
+  if (!ext || typeof ext.onAction !== "function") return;
+  try { ext.onAction(action, btn.getAttribute("data-place-id"), btn); } catch (e) { console.warn("Extension", extId, e); }
+}
+
+function emitAgmEvent(name, detail) {
+  try { document.dispatchEvent(new CustomEvent("agm:" + name, { detail })); } catch (e) { /* navigateur ancien */ }
+}
+
+window.AGM = {
+  getLang: () => state.lang,
+  getPlaces: () => state.places,
+  getFilteredPlaces: () => state.filtered,
+  getPlaceById: id => getPlaceById(id),
+  openDetail: id => window.openDetailDrawer(id),
+  getMapView: () => {
+    if (!map) return { lat: 45.515, lng: -73.60, zoom: 11 };
+    const c = map.getCenter();
+    return { lat: c.lat, lng: c.lng, zoom: map.getZoom() };
+  },
+  setMapView: (lat, lng, zoom) => { if (map) map.setView([lat, lng], zoom || map.getZoom()); },
+  escapeHtml: s => escapeHtml(s),
+  safeUrl: s => safeUrl(s),
+  showToast: msg => showToast(msg),
+  categoryLabel: id => catLabel(id)
+};
+
 async function copyTextToClipboard(text) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     try {
@@ -355,6 +405,13 @@ function initMap() {
         else if (action === "share") sharePlace(pid);
       };
     });
+    container.querySelectorAll("[data-ext-action]").forEach(btn => {
+      btn.onclick = ev => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        handleExtAction(btn);
+      };
+    });
   });
 }
 
@@ -455,6 +512,7 @@ function applyLanguage() {
   if (drawer && drawer.classList.contains("open") && state.selectedId) {
     renderDetailDrawer(state.selectedId);
   }
+  emitAgmEvent("langchange", { lang: state.lang });
 }
 
 // ---------------------------------------------------------------------------
@@ -643,6 +701,7 @@ function applyFilters() {
   renderResults();
   renderMapMarkers();
   updatePrintBanner();
+  emitAgmEvent("filtered", { count: list.length });
   syncUrlParams();
 }
 
@@ -833,6 +892,7 @@ function renderDetailDrawer(id) {
         ${cleanTel ? `<a class="card-action-btn" href="tel:${escapeHtml(cleanTel)}">📞 ${escapeHtml(p.phone)}</a>` : ""}
         ${cleanWeb ? `<a class="card-action-btn" href="${escapeHtml(cleanWeb)}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(t("website_lbl", "Site web"))}</a>` : ""}
         <button type="button" class="card-action-btn" data-drawer-action="share" data-id="${escapeHtml(p.id)}">🔗 ${escapeHtml(t("share_place", "Partager ce lieu"))}</button>
+        ${extActionsHtml(p, "drawer")}
       </div>
     </div>
   `;
@@ -912,6 +972,7 @@ function buildPopupHtml(p) {
         <a class="card-action-btn" href="${streetView}" target="_blank" rel="noopener noreferrer">🛣️ ${escapeHtml(t("street_view", "Street View"))}</a>
         ${cleanWeb ? `<a class="card-action-btn" href="${escapeHtml(cleanWeb)}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(t("website_lbl", "Site web"))}</a>` : ""}
         <button type="button" class="filter-toggle-btn" data-popup-action="fav" data-place-id="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("favorites", "Favoris"))}" aria-pressed="${isFav ? "true" : "false"}">${isFav ? "❤️" : "🤍"}</button>
+        ${extActionsHtml(p, "popup")}
       </div>
     </div>
   `;
@@ -1565,6 +1626,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // Delegated listeners for Detail Drawer
   const detailDrawer = document.getElementById("detailDrawer");
   detailDrawer.addEventListener("click", e => {
+    const extBtn = e.target.closest("[data-ext-action]");
+    if (extBtn) { e.preventDefault(); handleExtAction(extBtn); return; }
     const btn = e.target.closest("[data-drawer-action]");
     if (!btn) return;
     const action = btn.getAttribute("data-drawer-action");
