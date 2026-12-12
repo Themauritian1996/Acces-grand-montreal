@@ -118,7 +118,7 @@ a:hover { text-decoration: underline; }
 [data-theme="contrast"] .skip-link { color: #000; }
 
 /* Layout */
-.app { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+.app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
 
 header {
   background: var(--surface);
@@ -499,14 +499,73 @@ select.lang-select {
   .sidebar { width: 100%; border-inline-end: none; }
   .workspace.mobile-map .sidebar { display: none; }
   .workspace.mobile-list .map-pane { display: none; }
-  .mobile-nav { display: flex; }
+  .mobile-nav {
+    display: flex; padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    flex-shrink: 0;
+  }
   .form-grid { grid-template-columns: 1fr; }
   .detail-drawer {
     position: fixed; top: auto; inset-inline: 0; bottom: 0;
-    width: 100%; max-width: 100%; max-height: 72vh;
+    width: 100%; max-width: 100%; max-height: 80vh; max-height: 80dvh;
     border-radius: 18px 18px 0 0; border-bottom: none;
     z-index: 650; box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.35);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
+  /* Champs à 16px : évite le zoom automatique d'iOS */
+  input, select, textarea { font-size: 16px !important; }
+
+  /* En-tête compact : une ligne de titre + une rangée d'icônes défilante */
+  header { padding: 8px 12px; gap: 6px; }
+  .brand-logo { width: 34px; height: 34px; font-size: 18px; }
+  .brand h1 { font-size: 1.02rem; }
+  .brand-sub { display: none; }
+  .header-actions {
+    width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 6px;
+    padding-bottom: 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .header-actions::-webkit-scrollbar { display: none; }
+  .header-actions > * { flex: 0 0 auto; }
+  .header-actions .btn span[data-i18n]:not([data-i18n="suggest"]) { display: none; }
+  #favCount { display: inline !important; }
+  .header-actions .btn { padding: 6px 10px; }
+  select.lang-select { max-width: 150px; }
+
+  /* Panneau de filtres : plus bas, défilement horizontal des puces */
+  .controls-panel { max-height: 38vh; max-height: 38dvh; padding: 8px 10px; gap: 6px; }
+  .geo-row > *, .subfilters-row > * { flex: 1 1 calc(50% - 6px); min-width: 0; }
+  .geo-row #locateBtn, .geo-row #verifiedOnlyBtn { flex: 1 1 calc(50% - 6px); }
+  .subfilters-row select { flex: 1 1 calc(33% - 6px); }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+  .chip { flex: 0 0 auto; white-space: nowrap; }
+  .print-note-bar { display: none; }
+  .section-label { font-size: 0.7rem; }
+
+  .results-bar { padding: 6px 12px; }
+  .results-list { padding: 8px 10px 16px; gap: 8px; }
+  .card { padding: 10px 12px; }
+  .card-links { width: 100%; }
+  .card-links > * { flex: 1 1 auto; }
+
+  /* Carte : commandes sous la barre du haut et au-dessus de la navigation */
+  .map-floating-bar { top: 8px; inset-inline-end: 8px; }
+  .map-legend { bottom: 10px; inset-inline-start: 8px; max-width: calc(100% - 16px); }
+  .map-pick-banner { top: 8px; font-size: 0.8rem; padding: 8px 12px; border-radius: 16px; flex-wrap: wrap; justify-content: center; }
+  .toast { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); max-width: calc(100% - 24px); text-align: center; }
+
+  /* Fenêtres (Suggérer, Infos) : feuille plein écran */
+  .modal-backdrop { padding: 0; align-items: flex-end; }
+  .modal {
+    width: 100%; max-height: 94vh; max-height: 94dvh; border-radius: 18px 18px 0 0;
+    padding: 16px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 480px) {
+  .brand h1 { font-size: 0.95rem; }
+  .subfilters-row select { flex: 1 1 100%; }
+  .detail-actions .btn, .detail-actions .card-action-btn { flex: 1 1 calc(50% - 8px); }
+  .detail-header { padding: 12px; }
+  .detail-body { padding: 12px; }
 }
 
 /* Print patient handout */
