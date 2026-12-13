@@ -8,8 +8,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: "weekly-places-and-pages"
@@ -50,28 +48,7 @@ jobs:
             echo "Aucun changement détecté dans data/places.json."
           fi
 
-      - name: Préparer les fichiers publics actualisés pour GitHub Pages
-        run: |
-          mkdir -p _site
-          cp index.html _site/
-          cp -r css js data _site/
-          touch _site/.nojekyll
-
-      - name: Configurer GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Préparer l'archive du site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "_site"
-
-  deploy-pages:
-    needs: update-places
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Publier immédiatement la mise à jour sur le site public
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publier la carte à jour dans la vitrine publique
+        env:
+          VITRINE_DEPLOY_KEY: ${{ secrets.VITRINE_DEPLOY_KEY }}
+        run: bash scripts/publish-vitrine.sh
