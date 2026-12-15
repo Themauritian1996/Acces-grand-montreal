@@ -80,7 +80,8 @@ const state = {
   radiusKm: 0,
   selectedId: null,
   renderLimit: 50,
-  accCollapsed: false,
+  accCollapsed: true,
+  filtersOpen: window.innerWidth > 900,
   printNote: "",
   suggestCoords: null, // { lat, lng, source: "geocode" | "map", city?: string }
   pickingOnMap: false
@@ -639,11 +640,49 @@ function applyFilters() {
   }
 
   state.filtered = list;
+  updateActiveFiltersBadge();
   renderFilterChips();
   renderResults();
   renderMapMarkers();
   updatePrintBanner();
   syncUrlParams();
+}
+
+function updateActiveFiltersBadge() {
+  let count = 0;
+  if (state.region !== "all") count++;
+  if (state.city !== "all") count++;
+  if (state.access !== "all") count++;
+  if (state.verifiedOnly) count++;
+  if (state.radiusKm > 0) count++;
+  if (state.sort !== "verified") count++;
+  count += state.features.size;
+  const badge = document.getElementById("activeFiltersBadge");
+  const btn = document.getElementById("toggleFiltersBtn");
+  if (badge) {
+    badge.textContent = String(count);
+    badge.hidden = count === 0;
+  }
+  if (btn) {
+    btn.classList.toggle("active", state.filtersOpen || count > 0);
+  }
+}
+
+function setFiltersOpen(open) {
+  state.filtersOpen = Boolean(open);
+  const panel = document.getElementById("filtersPanel");
+  const btn = document.getElementById("toggleFiltersBtn");
+  if (panel) panel.classList.toggle("open", state.filtersOpen);
+  if (btn) btn.setAttribute("aria-expanded", state.filtersOpen ? "true" : "false");
+  updateActiveFiltersBadge();
+}
+
+function setMobileMenuOpen(open) {
+  const actions = document.getElementById("headerActions");
+  const btn = document.getElementById("mobileMenuBtn");
+  if (!actions || !btn) return;
+  actions.classList.toggle("mobile-open", Boolean(open));
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
 }
 
 // ---------------------------------------------------------------------------
@@ -996,10 +1035,17 @@ window.toggleFav = function(id) {
 function updateFavCounter() {
   const cnt = document.getElementById("favCount");
   if (cnt) cnt.textContent = state.favorites.size;
+  const mobCnt = document.getElementById("mobFavCount");
+  if (mobCnt) mobCnt.textContent = state.favorites.size;
   const btn = document.getElementById("favFilterBtn");
   if (btn) {
     btn.classList.toggle("active", state.favOnly);
     btn.setAttribute("aria-pressed", state.favOnly ? "true" : "false");
+  }
+  const mobBtn = document.getElementById("mobFavBtn");
+  if (mobBtn) {
+    mobBtn.classList.toggle("active", state.favOnly);
+    mobBtn.setAttribute("aria-pressed", state.favOnly ? "true" : "false");
   }
 }
 
@@ -1470,7 +1516,29 @@ document.addEventListener("DOMContentLoaded", () => {
     state.renderLimit = 50;
     updateFavCounter();
     applyFilters();
+    setMobileMenuOpen(false);
   };
+  const mobFavBtn = document.getElementById("mobFavBtn");
+  if (mobFavBtn) {
+    mobFavBtn.onclick = () => {
+      state.favOnly = !state.favOnly;
+      state.renderLimit = 50;
+      updateFavCounter();
+      applyFilters();
+    };
+  }
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  if (mobileMenuBtn) {
+    mobileMenuBtn.onclick = () => {
+      const actions = document.getElementById("headerActions");
+      setMobileMenuOpen(!(actions && actions.classList.contains("mobile-open")));
+    };
+  }
+  const toggleFiltersBtn = document.getElementById("toggleFiltersBtn");
+  if (toggleFiltersBtn) {
+    toggleFiltersBtn.onclick = () => setFiltersOpen(!state.filtersOpen);
+  }
+  setFiltersOpen(state.filtersOpen);
   document.getElementById("toggleAccBtn").onclick = e => {
     state.accCollapsed = !state.accCollapsed;
     e.currentTarget.textContent = state.accCollapsed ? "▸" : "▾";
@@ -1576,8 +1644,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Modals & Suggest Geolocation
-  document.getElementById("suggestBtn").onclick = () => openModal("suggestModal");
-  document.getElementById("infoBtn").onclick = () => { renderInfoModal(); openModal("infoModal"); };
+  document.getElementById("suggestBtn").onclick = () => { setMobileMenuOpen(false); openModal("suggestModal"); };
+  document.getElementById("infoBtn").onclick = () => { setMobileMenuOpen(false); renderInfoModal(); openModal("infoModal"); };
 
   ["suggestModal", "infoModal"].forEach(modalId => {
     const backdrop = document.getElementById(modalId);
@@ -1676,6 +1744,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (drawer && drawer.classList.contains("open")) {
       e.preventDefault();
       closeDetailDrawer();
+      return;
+    }
+    const headerActions = document.getElementById("headerActions");
+    if (headerActions && headerActions.classList.contains("mobile-open")) {
+      e.preventDefault();
+      setMobileMenuOpen(false);
     }
   });
 

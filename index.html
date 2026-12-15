@@ -8,25 +8,34 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" crossorigin="" />
-  <link rel="stylesheet" href="./css/styles.css?v=20261210" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261215" />
 </head>
 <body>
 <a href="#resultsList" class="skip-link">Aller aux résultats</a>
 
 <div class="app">
   <header>
-    <div class="brand">
-      <div class="brand-logo" aria-hidden="true">♿</div>
-      <div>
-        <h1>AccèsGrandMTL</h1>
-        <div class="brand-sub">
-          <span data-i18n="subtitle">Montréal • Rive-Sud • Rive-Nord • Vaudreuil-Soulanges</span>
-          <span class="sync-pill" id="syncBadge">⏳ ...</span>
+    <div class="header-bar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">♿</div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>AccèsGrandMTL</h1>
+            <span class="sync-pill" id="syncBadge">⏳ ...</span>
+          </div>
+          <div class="brand-sub">
+            <span data-i18n="subtitle">Montréal • Rive-Sud • Rive-Nord • Vaudreuil-Soulanges</span>
+          </div>
         </div>
+      </div>
+
+      <div class="header-mobile-quick">
+        <button type="button" class="btn header-mob-fav" id="mobFavBtn" aria-label="Favoris" aria-pressed="false">❤️ <span id="mobFavCount">0</span></button>
+        <button type="button" class="btn header-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="headerActions" aria-label="Menu et options">☰ <span data-i18n="menu_btn">Menu</span></button>
       </div>
     </div>
 
-    <div class="header-actions">
+    <div class="header-actions" id="headerActions">
       <select id="langSelect" class="lang-select" aria-label="Langue">
         <option value="fr">Français</option>
         <option value="en">English</option>
@@ -58,68 +67,72 @@
   <div class="workspace mobile-list" id="workspace">
     <aside class="sidebar">
       <div class="controls-panel">
-        <div class="search-row">
-          <div class="search-input-wrap">
-            <input type="text" id="searchInput" class="search-input" autocomplete="off" placeholder="Rechercher un lieu, adresse ou code postal (ex. H2X, J4Y, H7T)..." aria-label="Rechercher un lieu, une adresse ou un code postal" />
-            <button type="button" class="search-clear-btn" id="clearSearchBtn" aria-label="Effacer" hidden style="display:none;">✕</button>
+        <div class="controls-top">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <input type="text" id="searchInput" class="search-input" autocomplete="off" placeholder="Rechercher un lieu, adresse ou code postal (ex. H2X, J4Y, H7T)..." aria-label="Rechercher un lieu, une adresse ou un code postal" />
+              <button type="button" class="search-clear-btn" id="clearSearchBtn" aria-label="Effacer" hidden style="display:none;">✕</button>
+            </div>
+            <button type="button" class="btn btn-primary" id="searchGeoBtn" title="Chercher cette adresse / code postal" aria-label="Chercher cette adresse ou ce code postal">🔍</button>
+            <button type="button" class="btn filters-toggle-btn" id="toggleFiltersBtn" aria-expanded="false" aria-controls="filtersPanel" aria-label="Afficher ou masquer les filtres">
+              🎛️ <span data-i18n="filters_btn">Filtres</span> <span class="filter-count-badge" id="activeFiltersBadge" hidden>0</span>
+            </button>
           </div>
-          <button type="button" class="btn btn-primary" id="searchGeoBtn" title="Chercher cette adresse / code postal" aria-label="Chercher cette adresse ou ce code postal">🔍</button>
-        </div>
 
-        <div class="geo-row">
-          <button type="button" class="btn" id="locateBtn">📍 <span data-i18n="my_location">Ma position</span></button>
-          <select id="radiusSelect" class="lang-select" aria-label="Rayon">
-            <option value="0" data-i18n="any_distance">Toute distance</option>
-            <option value="2">≤ 2 km</option>
-            <option value="5">≤ 5 km</option>
-            <option value="10">≤ 10 km</option>
-            <option value="25">≤ 25 km</option>
-            <option value="50">≤ 50 km</option>
-          </select>
-          <select id="regionSelect" class="lang-select" aria-label="Région">
-            <option value="all" data-i18n="all_regions">Tout le Grand Montréal</option>
-            <option value="montreal">Montréal</option>
-            <option value="rive-sud">Rive-Sud</option>
-            <option value="rive-nord">Rive-Nord / Laval</option>
-            <option value="vaudreuil">Vaudreuil-Soulanges</option>
-          </select>
-          <button type="button" class="btn" id="verifiedOnlyBtn" aria-pressed="false">✅ <span data-i18n="verified_only">Vérifiés</span></button>
-        </div>
-
-        <div class="subfilters-row">
-          <select id="citySelect" class="lang-select" aria-label="Ville">
-            <option value="all" data-i18n="all_cities">Toutes les villes</option>
-          </select>
-          <select id="accessSelect" class="lang-select" aria-label="Niveau d'accessibilité">
-            <option value="all" data-i18n="access_all">Tous niveaux</option>
-            <option value="full" data-i18n="access_full">100 % sans marche</option>
-            <option value="partial" data-i18n="access_partial">Accès partiel</option>
-          </select>
-          <select id="sortSelect" class="lang-select" aria-label="Trier les résultats">
-            <option value="verified" data-i18n="sort_verified">Tri : Vérifiés</option>
-            <option value="distance" data-i18n="sort_distance">Tri : Proximité</option>
-            <option value="az" data-i18n="sort_az">Tri : A → Z</option>
-          </select>
-        </div>
-
-        <div>
-          <div class="section-label">
-            <span data-i18n="categories_label">Catégories (Soins, AVD, Loisirs...)</span>
-            <button type="button" class="filter-toggle-btn" id="resetFiltersBtn" data-i18n="reset">Réinitialiser</button>
+          <div class="categories-strip-wrap">
+            <div class="chips chips-scroll" id="categoryChips" aria-label="Catégories"></div>
           </div>
-          <div class="chips" id="categoryChips"></div>
         </div>
 
-        <div>
-          <div class="section-label">
-            <span data-i18n="accessibility_label">Critères d'accessibilité</span>
-            <button type="button" class="filter-toggle-btn" id="toggleAccBtn" aria-expanded="true" aria-controls="featureChips" aria-label="Afficher ou masquer les critères d'accessibilité">▾</button>
+        <div class="filters-collapsible" id="filtersPanel">
+          <div class="filters-grid geo-row">
+            <button type="button" class="btn" id="locateBtn">📍 <span data-i18n="my_location">Ma position</span></button>
+            <select id="radiusSelect" class="lang-select" aria-label="Rayon">
+              <option value="0" data-i18n="any_distance">Toute distance</option>
+              <option value="2">≤ 2 km</option>
+              <option value="5">≤ 5 km</option>
+              <option value="10">≤ 10 km</option>
+              <option value="25">≤ 25 km</option>
+              <option value="50">≤ 50 km</option>
+            </select>
+            <select id="regionSelect" class="lang-select" aria-label="Région">
+              <option value="all" data-i18n="all_regions">Tout le Grand Montréal</option>
+              <option value="montreal">Montréal</option>
+              <option value="rive-sud">Rive-Sud</option>
+              <option value="rive-nord">Rive-Nord / Laval</option>
+              <option value="vaudreuil">Vaudreuil-Soulanges</option>
+            </select>
+            <select id="citySelect" class="lang-select" aria-label="Ville">
+              <option value="all" data-i18n="all_cities">Toutes les villes</option>
+            </select>
           </div>
-          <div class="chips" id="featureChips"></div>
-        </div>
 
-        <div class="print-note-bar">
-          <input type="text" id="printNoteInput" class="search-input" placeholder="Note ou titre pour la fiche patient (optionnel)..." aria-label="Note ou titre pour la fiche patient" />
+          <div class="filters-grid subfilters-row">
+            <select id="accessSelect" class="lang-select" aria-label="Niveau d'accessibilité">
+              <option value="all" data-i18n="access_all">Tous niveaux</option>
+              <option value="full" data-i18n="access_full">100 % sans marche</option>
+              <option value="partial" data-i18n="access_partial">Accès partiel</option>
+            </select>
+            <select id="sortSelect" class="lang-select" aria-label="Trier les résultats">
+              <option value="verified" data-i18n="sort_verified">Tri : Vérifiés</option>
+              <option value="distance" data-i18n="sort_distance">Tri : Proximité</option>
+              <option value="az" data-i18n="sort_az">Tri : A → Z</option>
+            </select>
+            <button type="button" class="btn" id="verifiedOnlyBtn" aria-pressed="false">✅ <span data-i18n="verified_only">Vérifiés</span></button>
+            <button type="button" class="btn" id="resetFiltersBtn">↺ <span data-i18n="reset">Réinitialiser</span></button>
+          </div>
+
+          <div class="acc-section">
+            <div class="section-label">
+              <span data-i18n="accessibility_label">Critères d'accessibilité</span>
+              <button type="button" class="filter-toggle-btn" id="toggleAccBtn" aria-expanded="false" aria-controls="featureChips" aria-label="Afficher ou masquer les critères d'accessibilité">▸</button>
+            </div>
+            <div class="chips" id="featureChips"></div>
+          </div>
+
+          <div class="print-note-bar">
+            <input type="text" id="printNoteInput" class="search-input" placeholder="Note ou titre pour la fiche patient (optionnel)..." aria-label="Note ou titre pour la fiche patient" />
+          </div>
         </div>
       </div>
 
@@ -247,8 +260,8 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
-<script src="./js/fallback.js?v=20261210"></script>
-<script src="./js/i18n.js?v=20261210"></script>
-<script src="./js/app.js?v=20261210"></script>
+<script src="./js/fallback.js?v=20261215"></script>
+<script src="./js/i18n.js?v=20261215"></script>
+<script src="./js/app.js?v=20261215"></script>
 </body>
 </html>

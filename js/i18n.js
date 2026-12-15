@@ -72,7 +72,7 @@ const I18N = {
     locate_address_btn: "📍 Localiser l'adresse", pick_on_map_btn: "🗺️ Placer sur la carte",
     pick_on_map_hint: "Touchez ou cliquez sur la carte pour placer l'épingle du lieu (Échap pour annuler)",
     print_note_placeholder: "Titre ou note personnalisée pour la fiche patient imprimée...",
-    legend_title: "Légende"
+    legend_title: "Légende", filters_btn: "Filtres", menu_btn: "Menu"
   },
   en: {
     subtitle: "Montreal • South Shore • North Shore • Vaudreuil-Soulanges",
@@ -113,7 +113,7 @@ const I18N = {
     locate_address_btn: "📍 Locate address", pick_on_map_btn: "🗺️ Pick on map",
     pick_on_map_hint: "Tap or click on the map to place the pin (Esc to cancel)",
     print_note_placeholder: "Custom title or note for printed patient sheet...",
-    legend_title: "Legend"
+    legend_title: "Legend", filters_btn: "Filters", menu_btn: "Menu"
   },
   zh: {
     subtitle: "蒙特利尔 • 南岸 • 北岸 • 沃德勒伊-苏朗日",
@@ -151,7 +151,7 @@ const I18N = {
     locate_address_btn: "📍 定位地址", pick_on_map_btn: "🗺️ 在地图上标注",
     pick_on_map_hint: "点击或轻触地图以放置地点图钉（按 Esc 取消）",
     print_note_placeholder: "为打印的患者清单添加自定义标题或备注...",
-    legend_title: "图例"
+    legend_title: "图例", filters_btn: "筛选", menu_btn: "菜单"
   },
   vi: {
     subtitle: "Montréal • Bờ Nam • Bờ Bắc • Vaudreuil-Soulanges",
@@ -189,7 +189,7 @@ const I18N = {
     locate_address_btn: "📍 Định vị địa chỉ", pick_on_map_btn: "🗺️ Chọn trên bản đồ",
     pick_on_map_hint: "Chạm hoặc nhấp vào bản đồ để đặt ghim địa điểm (Esc để hủy)",
     print_note_placeholder: "Tiêu đề hoặc ghi chú tùy chỉnh cho phiếu in bệnh nhân...",
-    legend_title: "Chú giải"
+    legend_title: "Chú giải", filters_btn: "Bộ lọc", menu_btn: "Menu"
   },
   ar: {
     subtitle: "مونتريال • الضفة الجنوبية • الضفة الشمالية • فودروي-سولانج",
@@ -227,7 +227,7 @@ const I18N = {
     locate_address_btn: "📍 تحديد موقع العنوان", pick_on_map_btn: "🗺️ تحديد على الخريطة",
     pick_on_map_hint: "انقر أو المس الخريطة لوضع دبوس المكان (Esc للإلغاء)",
     print_note_placeholder: "عنوان أو ملاحظة مخصصة لورقة المريض المطبوعة...",
-    legend_title: "دليل الخريطة"
+    legend_title: "دليل الخريطة", filters_btn: "تصفية", menu_btn: "القائمة"
   },
   es: {
     subtitle: "Montreal • Rive-Sud • Rive-Nord • Vaudreuil-Soulanges",
@@ -265,7 +265,7 @@ const I18N = {
     locate_address_btn: "📍 Ubicar dirección", pick_on_map_btn: "🗺️ Marcar en el mapa",
     pick_on_map_hint: "Toque o haga clic en el mapa para colocar el pin (Esc para cancelar)",
     print_note_placeholder: "Título o nota personalizada para la ficha impresa del paciente...",
-    legend_title: "Leyenda"
+    legend_title: "Leyenda", filters_btn: "Filtros", menu_btn: "Menú"
   },
   ht: {
     subtitle: "Monreyal • Rive-Sud • Rive-Nord • Vaudreuil-Soulanges",
@@ -303,7 +303,7 @@ const I18N = {
     locate_address_btn: "📍 Jwenn adrès la", pick_on_map_btn: "🗺️ Mete sou kat la",
     pick_on_map_hint: "Tape oswa klike sou kat la pou mete zepeng lan (Esc pou anile)",
     print_note_placeholder: "Tit oswa nòt pèsonalize pou fich pasyan an...",
-    legend_title: "Lejann"
+    legend_title: "Lejann", filters_btn: "Filtè", menu_btn: "Meni"
   }
 };
 
