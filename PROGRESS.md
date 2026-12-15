@@ -9,3 +9,4 @@
 - 2026-12-09 | T5-correctifs-qa | Antigravity | gemini-4-neon-low | aucun relais | SUCCÈS (vérifié, correctifs B1-B4 WCAG AA/44px/safeUrl, 13/13 tests verts) | `feat/generation-base` -> `feat/amelioration-map-adaptee`
 - 2026-12-09 | T6-qa-guard | Antigravity (session neuve) | gemini-4-neon-high | aucun relais | PASS (contre-audit indépendant validé, 13/13 tests verts) | `feat/amelioration-map-adaptee`
 - 2026-12-10 | Fix-live-browser | Coordinateur Antigravity | Gemini 4 Carbon (Medium) | aucun relais | SUCCÈS (vérifié dans le navigateur Orca : correctif maxZoom Leaflet, tuiles OpenStreetMap gratuites sans clé API, redéploiement auto GitHub Pages le dimanche, 14/14 tests verts) | `fix/carte-live-et-deploiement-hebdo`
+- 2026-12-15 | Refonte-UI-Mobile-Desktop | Coordinateur Antigravity | Gemini 4 Neon (Medium) | aucun relais | SUCCÈS (vérifié navigateur Orca 390×844 mobile & 1280×800 bureau, 14/14 tests verts) | `feat/layout-ui-mobile-desktop`
